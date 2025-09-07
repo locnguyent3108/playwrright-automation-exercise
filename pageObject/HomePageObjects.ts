@@ -18,6 +18,12 @@ class HomePageObjects {
         await this.page.getByText(userData.username).isVisible()
         await this.page.getByRole('link', {name: /Logout/}).isVisible();
     }
+
+    async verifyDeleteAccountSuccess() {
+        await this.page.getByRole('link', {name: /Delete Account/}).click()
+        const deleteSuccessLbl = await this.page.getByTestId('account-deleted').innerText()
+        expect(deleteSuccessLbl).toEqual('ACCOUNT DELETED!')
+    }
 }
 
 export default HomePageObjects;

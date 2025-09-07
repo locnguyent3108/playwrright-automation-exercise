@@ -41,6 +41,6 @@ test('Register User Success', async ({ navigateMenuObjects, loginPageObjects, re
   })
 
   await test.step('8. Verify delete account success', async () =>{
-
+    await homePageObjects.verifyDeleteAccountSuccess()
   })
 });
